@@ -375,9 +375,9 @@ Additional static IPv6 routes with optional preferred source addresses. Do not d
 
 ##### `type`
 
-Data type: `Optional[Enum[ethernet, "802-3-ethernet", loopback, dummy, wifi, vpn, bridge, bond, vlan]]`
+Data type: `Optional[Enum[ethernet, "802-3-ethernet", loopback, dummy, wifi, "802-11-wireless", vpn, bridge, bond, vlan]]`
 
-The type of the connection (e.g., ethernet, wifi, vpn). Required when creating a new connection.
+The type of the connection (e.g., ethernet, wifi, vpn). Required when creating a new connection. The aliases ethernet and wifi are stored as 802-3-ethernet and 802-11-wireless, the names nmcli reports.
 
 #### Parameters
 
