@@ -21,7 +21,8 @@ Puppet::ResourceApi.register_type(
 
     This type provides Puppet with the capabilities to manage NetworkManager connections.
   EOS
-  features: ['simple_get_filter'],
+  # puppet-strings only parses a literal array here.
+  features: ['simple_get_filter', 'canonicalize'], # rubocop:disable Style/WordArray
   attributes: {
     ensure: {
       type:    'Enum[present, absent]',
@@ -36,8 +37,8 @@ Puppet::ResourceApi.register_type(
     },
 
     type: {
-      type: 'Optional[Enum[ethernet, "802-3-ethernet", loopback, dummy, wifi, vpn, bridge, bond, vlan]]',
-      desc: 'The type of the connection (e.g., ethernet, wifi, vpn). Required when creating a new connection.',
+      type: 'Optional[Enum[ethernet, "802-3-ethernet", loopback, dummy, wifi, "802-11-wireless", vpn, bridge, bond, vlan]]',
+      desc: 'The type of the connection (e.g., ethernet, wifi, vpn). Required when creating a new connection. The aliases ethernet and wifi are stored as 802-3-ethernet and 802-11-wireless, the names nmcli reports.',
     },
 
     device: {
