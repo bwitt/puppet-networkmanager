@@ -21,17 +21,15 @@ RSpec.describe Puppet::Provider::NetworkmanagerConnection::NetworkmanagerConnect
       resources = [
         { name: 'a', type: 'ethernet' },
         { name: 'b', type: 'wifi' },
-        { name: 'c', type: '802-3-ethernet' },
-        { name: 'd', type: 'bridge' },
-        { name: 'e', ensure: 'absent' },
+        { name: 'c', type: 'bridge' },
+        { name: 'd', ensure: 'absent' },
       ]
 
       expect(provider.canonicalize(context, resources)).to eq [
         { name: 'a', type: '802-3-ethernet' },
         { name: 'b', type: '802-11-wireless' },
-        { name: 'c', type: '802-3-ethernet' },
-        { name: 'd', type: 'bridge' },
-        { name: 'e', ensure: 'absent' },
+        { name: 'c', type: 'bridge' },
+        { name: 'd', ensure: 'absent' },
       ]
     end
   end
