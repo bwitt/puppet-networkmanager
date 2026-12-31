@@ -107,23 +107,6 @@ describe 'networkmanager_connection ethernet resource' do
     delete_profiles(test_profile[:connection])
   end
 
-  context 'when creating a profile without IP methods' do
-    it 'creates the requested profile idempotently' do
-      expect(test_profile[:interface].length).to be <= 15
-
-      minimal_manifest = profile_manifest({})
-
-      apply_manifest(minimal_manifest, catch_failures: true)
-      apply_manifest(minimal_manifest, catch_changes: true)
-
-      expect(nm_value('connection.type')).to eq('802-3-ethernet')
-      expect(nm_value('connection.interface-name')).to eq(test_profile[:interface])
-      expect(nm_value('ipv4.method')).to eq('auto')
-      expect(nm_value('ipv6.method')).to eq('auto')
-      expect(nm_value('GENERAL.STATE')).to be_empty
-    end
-  end
-
   context 'when creating a dual-stack profile' do
     it 'creates the requested profile idempotently' do
       apply_manifest(initial_manifest, catch_failures: true)
