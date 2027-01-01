@@ -1,6 +1,5 @@
 .github/workflows/ci.yml:
   acceptance_tests: true
   with:
-    beaker_hypervisor: vagrant_libvirt
-    install_vagrant_dependencies: true
+    beaker_hypervisor: incus
     timeout_minutes: 90
